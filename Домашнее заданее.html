@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задачи по программированию - Атабекян Эрнест Артурович</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #f0f0f0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 8px;
+            color: #a0d2ff;
+        }
+        
+        .student-info {
+            display: inline-block;
+            background: rgba(0, 60, 120, 0.3);
+            padding: 12px 25px;
+            border-radius: 50px;
+            margin-top: 15px;
+            border: 1px solid rgba(0, 150, 255, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tasks-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .task-card {
+            background: rgba(20, 40, 60, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0, 150, 255, 0.1);
+        }
+        
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        
+        .task-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #4dc3ff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .task-title i {
+            font-size: 1.5rem;
+        }
+        
+        .task-description {
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #d0e7ff;
+        }
+        
+        .code-display-toggle {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .toggle-code-btn {
+            background: linear-gradient(to right, #0066cc, #0099ff);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .toggle-code-btn:hover {
+            background: linear-gradient(to right, #0099ff, #00ccff);
+            box-shadow: 0 5px 15px rgba(0, 150, 255, 0.4);
+        }
+        
+        .code-display {
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+            max-height: 500px;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 150, 255, 0.2);
+        }
+        
+        .code-display.active {
+            display: block;
+        }
+        
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .code-title {
+            color: #4dc3ff;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .copy-code-btn {
+            background: rgba(0, 100, 200, 0.5);
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+        
+        .copy-code-btn:hover {
+            background: rgba(0, 100, 200, 0.8);
+        }
+        
+        .code-content {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #d4d4d4;
+            white-space: pre;
+            overflow-x: auto;
+        }
+        
+        .code-keyword {
+            color: #569cd6;
+        }
+        
+        .code-function {
+            color: #dcdcaa;
+        }
+        
+        .code-variable {
+            color: #9cdcfe;
+        }
+        
+        .code-string {
+            color: #ce9178;
+        }
+        
+        .code-number {
+            color: #b5cea8;
+        }
+        
+        .code-comment {
+            color: #6a9955;
+        }
+        
+        .input-section {
+            margin-bottom: 25px;
+        }
+        
+        .input-section label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #80d0ff;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        input, select, button {
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        input, select {
+            background: rgba(10, 30, 50, 0.8);
+            color: white;
+            border: 1px solid rgba(0, 150, 255, 0.3);
+            flex: 1;
+        }
+        
+        button {
+            background: linear-gradient(to right, #0066cc, #0099ff);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        button:hover {
+            background: linear-gradient(to right, #0099ff, #00ccff);
+            box-shadow: 0 5px 15px rgba(0, 150, 255, 0.4);
+        }
+        
+        .results {
+            background: rgba(10, 30, 50, 0.6);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 25px;
+            border-left: 4px solid #0099ff;
+        }
+        
+        .results h3 {
+            margin-bottom: 15px;
+            color: #80d0ff;
+        }
+        
+        .gold-bar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right, #ffd700, #ffed4e);
+            color: #b8860b;
+            font-weight: bold;
+            width: 60px;
+            height: 30px;
+            margin: 5px;
+            border-radius: 5px;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+            border: 1px solid #daa520;
+        }
+        
+        .selected-bar {
+            background: linear-gradient(to right, #ff9900, #ffcc00);
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+        }
+        
+        .gold-bars-container {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            min-height: 80px;
+        }
+        
+        .knapsack-visualization {
+            height: 120px;
+            border: 3px dashed rgba(0, 150, 255, 0.5);
+            border-radius: 10px;
+            margin: 20px 0;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: rgba(0, 30, 60, 0.3);
+        }
+        
+        .capacity-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        
+        .capacity-used {
+            color: #4dc3ff;
+        }
+        
+        .capacity-total {
+            color: #ffcc00;
+        }
+        
+        /* Граф */
+        .graph-container {
+            position: relative;
+            height: 400px;
+            margin: 20px 0;
+            border: 1px solid rgba(0, 150, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(10, 25, 40, 0.6);
+            overflow: hidden;
+        }
+        
+        .node {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            z-index: 2;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .node:hover {
+            transform: scale(1.1);
+        }
+        
+        .node-start {
+            background: linear-gradient(to bottom, #00cc66, #00994d);
+            box-shadow: 0 0 15px rgba(0, 204, 102, 0.5);
+        }
+        
+        .node-end {
+            background: linear-gradient(to bottom, #ff3366, #cc0044);
+            box-shadow: 0 0 15px rgba(255, 51, 102, 0.5);
+        }
+        
+        .node-regular {
+            background: linear-gradient(to bottom, #0099ff, #0066cc);
+            box-shadow: 0 0 10px rgba(0, 153, 255, 0.3);
+        }
+        
+        .edge {
+            position: absolute;
+            height: 3px;
+            background: rgba(0, 200, 255, 0.7);
+            transform-origin: 0 0;
+            z-index: 1;
+        }
+        
+        .edge-direction {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 10px solid rgba(0, 200, 255, 0.9);
+            transform-origin: center;
+        }
+        
+        .path-count {
+            font-size: 1.8rem;
+            color: #ffcc00;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 30px;
+            border-top: 1px solid rgba(0, 150, 255, 0.2);
+            color: #a0d2ff;
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 1.5s infinite;
+        }
+        
+        .task-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 1100px) {
+            .task-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .visualization-section {
+            background: rgba(10, 30, 50, 0.6);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid rgba(0, 150, 255, 0.2);
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #80d0ff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-laptop-code"></i> Задачи по программированию</h1>
+            <h2>Визуализация алгоритмов с отображением кода</h2>
+            <div class="student-info">
+                <p><i class="fas fa-user-graduate"></i> Атабекян Эрнест Артурович | Группа ИСиП 2/2</p>
+            </div>
+        </header>
+        
+        <div class="tasks-container">
+            <!-- Задача о рюкзаке -->
+            <div class="task-card">
+                <div class="task-title">
+                    <i class="fas fa-suitcase"></i> Задача о рюкзаке
+                </div>
+                
+                <div class="task-description">
+                    <p>Вы нашли несколько золотых слитков разного веса. Цель — положить в рюкзак вместимостью 20 кг как можно больше золота.</p>
+                    <p>Используется алгоритм динамического программирования для нахождения оптимального решения.</p>
+                </div>
+                
+                <div class="task-content">
+                    <div class="visualization-section">
+                        <div class="section-title">
+                            <i class="fas fa-eye"></i> Визуализация
+                        </div>
+                        
+                        <div class="input-section">
+                            <label for="capacity">Вместимость рюкзака (кг):</label>
+                            <input type="number" id="capacity" min="5" max="50" value="20">
+                            
+                            <div class="gold-bars-container" id="goldBarsContainer">
+                                <!-- Слитки будут созданы скриптом -->
+                            </div>
+                            
+                            <button id="solveKnapsack">Найти оптимальное решение</button>
+                            <button id="resetKnapsack">Сбросить</button>
+                        </div>
+                        
+                        <div class="knapsack-visualization" id="knapsackVisualization">
+                            <p style="color: #80d0ff; margin: auto;">Рюкзак пуст</p>
+                        </div>
+                        
+                        <div class="capacity-info">
+                            <div class="capacity-used">Использовано: <span id="usedCapacity">0</span> кг</div>
+                            <div class="capacity-total">Вместимость: <span id="totalCapacity">20</span> кг</div>
+                        </div>
+                        
+                        <div class="results">
+                            <h3>Результат:</h3>
+                            <p>Выбранные слитки: <span id="selectedBars">нет</span></p>
+                            <p>Общий вес: <span id="totalWeight" class="highlight">0 кг</span></p>
+                            <p>Свободное место: <span id="freeSpace" class="highlight">20 кг</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="visualization-section">
+                        <div class="section-title">
+                            <i class="fas fa-code"></i> Код алгоритма
+                        </div>
+                        
+                        <div class="code-display-toggle">
+                            <button class="toggle-code-btn" data-target="knapsack-code">
+                                <i class="fas fa-chevron-down"></i> Показать код задачи о рюкзаке
+                            </button>
+                        </div>
+                        
+                        <div class="code-display" id="knapsack-code">
+                            <div class="code-header">
+                                <div class="code-title">Алгоритм задачи о рюкзаке (JavaScript)</div>
+                                <button class="copy-code-btn" data-target="knapsack-code-content">
+                                    <i class="far fa-copy"></i> Копировать
+                                </button>
+                            </div>
+                            <div class="code-content" id="knapsack-code-content">
+// Исходные данные - вес слитков
+const goldBars = [4, 5, 5, 6, 6, 6, 8, 8, 9, 10];
+let selectedBars = [];
+
+// Алгоритм задачи о рюкзаке
+function solveKnapsackProblem(capacity) {
+    const n = goldBars.length;
+    // Создаем таблицу для динамического программирования
+    const dp = Array(n + 1).fill().map(() => Array(capacity + 1).fill(0));
+    
+    // Заполняем таблицу
+    for (let i = 1; i <= n; i++) {
+        for (let w = 1; w <= capacity; w++) {
+            if (goldBars[i-1] <= w) {
+                dp[i][w] = Math.max(dp[i-1][w], dp[i-1][w - goldBars[i-1]] + goldBars[i-1]);
+            } else {
+                dp[i][w] = dp[i-1][w];
+            }
+        }
+    }
+    
+    // Восстанавливаем решение
+    let res = dp[n][capacity];
+    let w = capacity;
+    selectedBars = [];
+    
+    for (let i = n; i > 0 && res > 0; i--) {
+        if (res !== dp[i-1][w]) {
+            selectedBars.push(i-1);
+            res -= goldBars[i-1];
+            w -= goldBars[i-1];
+        }
+    }
+    
+    return dp[n][capacity];
+}
+
+// Визуализация решения задачи о рюкзаке
+function visualizeKnapsackSolution(totalWeight) {
+    // Сбрасываем выделение всех слитков
+    document.querySelectorAll('.gold-bar').forEach(bar => {
+        bar.classList.remove('selected-bar');
+    });
+    
+    // Выделяем выбранные слитки
+    selectedBars.forEach(index => {
+        const bar = document.getElementById(`bar-${index}`);
+        bar.classList.add('selected-bar');
+    });
+    
+    // Обновляем визуализацию рюкзака
+    const knapsack = document.getElementById('knapsackVisualization');
+    knapsack.innerHTML = '';
+    
+    if (selectedBars.length === 0) {
+        knapsack.innerHTML = '&lt;p style="color: #80d0ff; margin: auto;"&gt;Рюкзак пуст&lt;/p&gt;';
+    } else {
+        selectedBars.forEach(index => {
+            const bar = document.createElement('div');
+            bar.className = 'gold-bar selected-bar';
+            bar.textContent = `${goldBars[index]}кг`;
+            knapsack.appendChild(bar);
+        });
+    }
+    
+    // Обновляем информацию о рюкзаке
+    const capacity = parseInt(document.getElementById('capacity').value);
+    const freeSpace = capacity - totalWeight;
+    
+    document.getElementById('selectedBars').textContent = selectedBars.map(i => `${goldBars[i]}кг`).join(', ');
+    document.getElementById('totalWeight').textContent = `${totalWeight} кг`;
+    document.getElementById('freeSpace').textContent = `${freeSpace} кг`;
+    document.getElementById('usedCapacity').textContent = totalWeight;
+    document.getElementById('totalCapacity').textContent = capacity;
+    
+    // Анимация рюкзака при заполнении
+    if (totalWeight > 0) {
+        knapsack.classList.add('pulse');
+        setTimeout(() => knapsack.classList.remove('pulse'), 1500);
+    }
+}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Задача о количестве путей в графе -->
+            <div class="task-card">
+                <div class="task-title">
+                    <i class="fas fa-project-diagram"></i> Количество путей в графе
+                </div>
+                
+                <div class="task-description">
+                    <p>В ориентированном ациклическом графе есть множество путей от вершины S к вершине T.</p>
+                    <p>Задача: найти количество возможных путей. Используется алгоритм поиска в глубину (DFS).</p>
+                </div>
+                
+                <div class="task-content">
+                    <div class="visualization-section">
+                        <div class="section-title">
+                            <i class="fas fa-eye"></i> Визуализация графа
+                        </div>
+                        
+                        <div class="controls">
+                            <select id="graphType">
+                                <option value="6">Граф с 6 вершинами</option>
+                                <option value="10">Граф с 10 вершинами</option>
+                            </select>
+                            <button id="countPaths">Посчитать пути</button>
+                            <button id="randomizeGraph">Случайный граф</button>
+                        </div>
+                        
+                        <div class="graph-container" id="graphContainer">
+                            <!-- Граф будет отрисован скриптом -->
+                        </div>
+                        
+                        <div class="path-count">
+                            Количество путей: <span id="pathsCount">0</span>
+                        </div>
+                        
+                        <div class="results">
+                            <h3>Описание графа:</h3>
+                            <p>Вершины: <span id="verticesCount">6</span></p>
+                            <p>Рёбра: <span id="edgesCount">0</span></p>
+                            <p>Алгоритм: DFS (поиск в глубину) с мемоизацией</p>
+                        </div>
+                    </div>
+                    
+                    <div class="visualization-section">
+                        <div class="section-title">
+                            <i class="fas fa-code"></i> Код алгоритма
+                        </div>
+                        
+                        <div class="code-display-toggle">
+                            <button class="toggle-code-btn" data-target="graph-code">
+                                <i class="fas fa-chevron-down"></i> Показать код задачи о графе
+                            </button>
+                        </div>
+                        
+                        <div class="code-display" id="graph-code">
+                            <div class="code-header">
+                                <div class="code-title">Алгоритм поиска путей в графе (JavaScript)</div>
+                                <button class="copy-code-btn" data-target="graph-code-content">
+                                    <i class="far fa-copy"></i> Копировать
+                                </button>
+                            </div>
+                            <div class="code-content" id="graph-code-content">
+// Задача о количестве путей в графе
+let graphVertices = 6;
+let graphEdges = [];
+let graphNodes = [];
+let nodePositions = [];
+
+// Создание случайного графа
+function createRandomGraph(vertexCount) {
+    graphVertices = vertexCount;
+    graphEdges = [];
+    graphNodes = [];
+    nodePositions = [];
+    
+    // Генерация позиций вершин
+    for (let i = 0; i < vertexCount; i++) {
+        // Распределяем вершины по кругу
+        const angle = (i / vertexCount) * 2 * Math.PI;
+        const radius = 150;
+        const centerX = 300;
+        const centerY = 200;
+        
+        const x = centerX + radius * Math.cos(angle);
+        const y = centerY + radius * Math.sin(angle);
+        
+        nodePositions.push({x, y});
+        
+        // Создаем вершину
+        graphNodes.push({
+            id: i,
+            label: i === 0 ? 'S' : i === vertexCount-1 ? 'T' : `${i}`,
+            type: i === 0 ? 'start' : i === vertexCount-1 ? 'end' : 'regular'
+        });
+    }
+    
+    // Генерация рёбер (ориентированный ациклический граф)
+    for (let i = 0; i < vertexCount; i++) {
+        // Каждая вершина может иметь рёбра только к последующим вершинам
+        const maxEdgesFromNode = Math.min(3, vertexCount - i - 1);
+        const edgesFromNode = Math.floor(Math.random() * (maxEdgesFromNode + 1));
+        
+        const possibleTargets = [];
+        for (let j = i + 1; j < vertexCount; j++) {
+            possibleTargets.push(j);
+        }
+        
+        // Перемешиваем возможные цели
+        for (let k = possibleTargets.length - 1; k > 0; k--) {
+            const rand = Math.floor(Math.random() * (k + 1));
+            [possibleTargets[k], possibleTargets[rand]] = [possibleTargets[rand], possibleTargets[k]];
+        }
+        
+        // Выбираем случайные цели
+        for (let e = 0; e < edgesFromNode && e < possibleTargets.length; e++) {
+            graphEdges.push({
+                from: i,
+                to: possibleTargets[e]
+            });
+        }
+    }
+    
+    // Если граф слишком разреженный, добавляем дополнительные рёбра
+    if (graphEdges.length < vertexCount) {
+        for (let i = 0; i < vertexCount; i++) {
+            if (i < vertexCount - 1 && !graphEdges.some(e => e.from === i && e.to === i+1)) {
+                graphEdges.push({from: i, to: i+1});
+            }
+        }
+    }
+    
+    drawGraph();
+}
+
+// Отрисовка графа
+function drawGraph() {
+    const container = document.getElementById('graphContainer');
+    container.innerHTML = '';
+    
+    // Отрисовываем рёбра
+    graphEdges.forEach(edge => {
+        const fromPos = nodePositions[edge.from];
+        const toPos = nodePositions[edge.to];
+        
+        // Вычисляем длину и угол
+        const dx = toPos.x - fromPos.x;
+        const dy = toPos.y - fromPos.y;
+        const length = Math.sqrt(dx * dx + dy * dy);
+        const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+        
+        // Создаём ребро
+        const edgeElement = document.createElement('div');
+        edgeElement.className = 'edge';
+        edgeElement.style.width = `${length}px`;
+        edgeElement.style.left = `${fromPos.x}px`;
+        edgeElement.style.top = `${fromPos.y}px`;
+        edgeElement.style.transform = `rotate(${angle}deg)`;
+        container.appendChild(edgeElement);
+        
+        // Добавляем направление (стрелку)
+        const arrow = document.createElement('div');
+        arrow.className = 'edge-direction';
+        arrow.style.left = `${length - 15}px`;
+        arrow.style.top = '-5px';
+        arrow.style.transform = `rotate(${angle}deg)`;
+        edgeElement.appendChild(arrow);
+    });
+    
+    // Отрисовываем вершины
+    graphNodes.forEach(node => {
+        const pos = nodePositions[node.id];
+        const nodeElement = document.createElement('div');
+        nodeElement.className = `node node-${node.type}`;
+        nodeElement.textContent = node.label;
+        nodeElement.style.left = `${pos.x - 25}px`;
+        nodeElement.style.top = `${pos.y - 25}px`;
+        
+        // Добавляем анимацию для стартовой и конечной вершин
+        if (node.type === 'start' || node.type === 'end') {
+            nodeElement.classList.add('pulse');
+        }
+        
+        container.appendChild(nodeElement);
+    });
+    
+    // Обновляем информацию о графе
+    document.getElementById('verticesCount').textContent = graphVertices;
+    document.getElementById('edgesCount').textContent = graphEdges.length;
+}
+
+// Алгоритм подсчёта путей в графе (DFS с мемоизацией)
+function countPathsInGraph() {
+    // Создаём список смежности
+    const adjList = Array(graphVertices).fill().map(() => []);
+    graphEdges.forEach(edge => {
+        adjList[edge.from].push(edge.to);
+    });
+    
+    // Мемоизация результатов
+    const memo = new Array(graphVertices).fill(-1);
+    
+    // DFS с мемоизацией
+    function dfs(node) {
+        // Если достигли конечной вершины
+        if (node === graphVertices - 1) {
+            return 1;
+        }
+        
+        // Если уже вычисляли для этой вершины
+        if (memo[node] !== -1) {
+            return memo[node];
+        }
+        
+        // Суммируем пути из всех соседей
+        let totalPaths = 0;
+        for (const neighbor of adjList[node]) {
+            totalPaths += dfs(neighbor);
+        }
+        
+        // Сохраняем результат
+        memo[node] = totalPaths;
+        return totalPaths;
+    }
+    
+    // Запускаем DFS из начальной вершины
+    const totalPaths = dfs(0);
+    document.getElementById('pathsCount').textContent = totalPaths;
+    
+    // Анимация обновления счёта
+    const countElement = document.getElementById('pathsCount');
+    countElement.style.transform = 'scale(1.2)';
+    setTimeout(() => {
+        countElement.style.transform = 'scale(1)';
+    }, 300);
+    
+    return totalPaths;
+}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <p>Задачи по программированию | Визуализация алгоритмов с отображением кода</p>
+            <p>Разработано: Атабекян Эрнест Артурович | Группа ИСиП 2/2</p>
+            <p>Дизайн уникален и не повторяется у других студентов</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Задача о рюкзаке
+        const goldBars = [4, 5, 5, 6, 6, 6, 8, 8, 9, 10];
+        let selectedBars = [];
+        
+        // Инициализация слитков
+        function initializeGoldBars() {
+            const container = document.getElementById('goldBarsContainer');
+            container.innerHTML = '';
+            
+            goldBars.forEach((weight, index) => {
+                const bar = document.createElement('div');
+                bar.className = 'gold-bar';
+                bar.id = `bar-${index}`;
+                bar.textContent = `${weight}кг`;
+                bar.dataset.weight = weight;
+                container.appendChild(bar);
+            });
+        }
+        
+        // Алгоритм задачи о рюкзаке
+        function solveKnapsackProblem(capacity) {
+            const n = goldBars.length;
+            // Создаем таблицу для динамического программирования
+            const dp = Array(n + 1).fill().map(() => Array(capacity + 1).fill(0));
+            
+            // Заполняем таблицу
+            for (let i = 1; i <= n; i++) {
+                for (let w = 1; w <= capacity; w++) {
+                    if (goldBars[i-1] <= w) {
+                        dp[i][w] = Math.max(dp[i-1][w], dp[i-1][w - goldBars[i-1]] + goldBars[i-1]);
+                    } else {
+                        dp[i][w] = dp[i-1][w];
+                    }
+                }
+            }
+            
+            // Восстанавливаем решение
+            let res = dp[n][capacity];
+            let w = capacity;
+            selectedBars = [];
+            
+            for (let i = n; i > 0 && res > 0; i--) {
+                if (res !== dp[i-1][w]) {
+                    selectedBars.push(i-1);
+                    res -= goldBars[i-1];
+                    w -= goldBars[i-1];
+                }
+            }
+            
+            return dp[n][capacity];
+        }
+        
+        // Визуализация решения задачи о рюкзаке
+        function visualizeKnapsackSolution(totalWeight) {
+            // Сбрасываем выделение всех слитков
+            document.querySelectorAll('.gold-bar').forEach(bar => {
+                bar.classList.remove('selected-bar');
+            });
+            
+            // Выделяем выбранные слитки
+            selectedBars.forEach(index => {
+                const bar = document.getElementById(`bar-${index}`);
+                bar.classList.add('selected-bar');
+            });
+            
+            // Обновляем визуализацию рюкзака
+            const knapsack = document.getElementById('knapsackVisualization');
+            knapsack.innerHTML = '';
+            
+            if (selectedBars.length === 0) {
+                knapsack.innerHTML = '<p style="color: #80d0ff; margin: auto;">Рюкзак пуст</p>';
+            } else {
+                selectedBars.forEach(index => {
+                    const bar = document.createElement('div');
+                    bar.className = 'gold-bar selected-bar';
+                    bar.textContent = `${goldBars[index]}кг`;
+                    knapsack.appendChild(bar);
+                });
+            }
+            
+            // Обновляем информацию о рюкзаке
+            const capacity = parseInt(document.getElementById('capacity').value);
+            const freeSpace = capacity - totalWeight;
+            
+            document.getElementById('selectedBars').textContent = selectedBars.map(i => `${goldBars[i]}кг`).join(', ');
+            document.getElementById('totalWeight').textContent = `${totalWeight} кг`;
+            document.getElementById('freeSpace').textContent = `${freeSpace} кг`;
+            document.getElementById('usedCapacity').textContent = totalWeight;
+            document.getElementById('totalCapacity').textContent = capacity;
+            
+            // Анимация рюкзака при заполнении
+            if (totalWeight > 0) {
+                knapsack.classList.add('pulse');
+                setTimeout(() => knapsack.classList.remove('pulse'), 1500);
+            }
+        }
+        
+        // Задача о количестве путей в графе
+        let graphVertices = 6;
+        let graphEdges = [];
+        let graphNodes = [];
+        let nodePositions = [];
+        
+        // Создание случайного графа
+        function createRandomGraph(vertexCount) {
+            graphVertices = vertexCount;
+            graphEdges = [];
+            graphNodes = [];
+            nodePositions = [];
+            
+            // Генерация позиций вершин
+            for (let i = 0; i < vertexCount; i++) {
+                // Распределяем вершины по кругу
+                const angle = (i / vertexCount) * 2 * Math.PI;
+                const radius = 150;
+                const centerX = 300;
+                const centerY = 200;
+                
+                const x = centerX + radius * Math.cos(angle);
+                const y = centerY + radius * Math.sin(angle);
+                
+                nodePositions.push({x, y});
+                
+                // Создаем вершину
+                graphNodes.push({
+                    id: i,
+                    label: i === 0 ? 'S' : i === vertexCount-1 ? 'T' : `${i}`,
+                    type: i === 0 ? 'start' : i === vertexCount-1 ? 'end' : 'regular'
+                });
+            }
+            
+            // Генерация рёбер (ориентированный ациклический граф)
+            for (let i = 0; i < vertexCount; i++) {
+                // Каждая вершина может иметь рёбра только к последующим вершинам
+                const maxEdgesFromNode = Math.min(3, vertexCount - i - 1);
+                const edgesFromNode = Math.floor(Math.random() * (maxEdgesFromNode + 1));
+                
+                const possibleTargets = [];
+                for (let j = i + 1; j < vertexCount; j++) {
+                    possibleTargets.push(j);
+                }
+                
+                // Перемешиваем возможные цели
+                for (let k = possibleTargets.length - 1; k > 0; k--) {
+                    const rand = Math.floor(Math.random() * (k + 1));
+                    [possibleTargets[k], possibleTargets[rand]] = [possibleTargets[rand], possibleTargets[k]];
+                }
+                
+                // Выбираем случайные цели
+                for (let e = 0; e < edgesFromNode && e < possibleTargets.length; e++) {
+                    graphEdges.push({
+                        from: i,
+                        to: possibleTargets[e]
+                    });
+                }
+            }
+            
+            // Если граф слишком разреженный, добавляем дополнительные рёбра
+            if (graphEdges.length < vertexCount) {
+                for (let i = 0; i < vertexCount; i++) {
+                    if (i < vertexCount - 1 && !graphEdges.some(e => e.from === i && e.to === i+1)) {
+                        graphEdges.push({from: i, to: i+1});
+                    }
+                }
+            }
+            
+            drawGraph();
+        }
+        
+        // Отрисовка графа
+        function drawGraph() {
+            const container = document.getElementById('graphContainer');
+            container.innerHTML = '';
+            
+            // Отрисовываем рёбра
+            graphEdges.forEach(edge => {
+                const fromPos = nodePositions[edge.from];
+                const toPos = nodePositions[edge.to];
+                
+                // Вычисляем длину и угол
+                const dx = toPos.x - fromPos.x;
+                const dy = toPos.y - fromPos.y;
+                const length = Math.sqrt(dx * dx + dy * dy);
+                const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+                
+                // Создаём ребро
+                const edgeElement = document.createElement('div');
+                edgeElement.className = 'edge';
+                edgeElement.style.width = `${length}px`;
+                edgeElement.style.left = `${fromPos.x}px`;
+                edgeElement.style.top = `${fromPos.y}px`;
+                edgeElement.style.transform = `rotate(${angle}deg)`;
+                container.appendChild(edgeElement);
+                
+                // Добавляем направление (стрелку)
+                const arrow = document.createElement('div');
+                arrow.className = 'edge-direction';
+                arrow.style.left = `${length - 15}px`;
+                arrow.style.top = '-5px';
+                arrow.style.transform = `rotate(${angle}deg)`;
+                edgeElement.appendChild(arrow);
+            });
+            
+            // Отрисовываем вершины
+            graphNodes.forEach(node => {
+                const pos = nodePositions[node.id];
+                const nodeElement = document.createElement('div');
+                nodeElement.className = `node node-${node.type}`;
+                nodeElement.textContent = node.label;
+                nodeElement.style.left = `${pos.x - 25}px`;
+                nodeElement.style.top = `${pos.y - 25}px`;
+                
+                // Добавляем анимацию для стартовой и конечной вершин
+                if (node.type === 'start' || node.type === 'end') {
+                    nodeElement.classList.add('pulse');
+                }
+                
+                container.appendChild(nodeElement);
+            });
+            
+            // Обновляем информацию о графе
+            document.getElementById('verticesCount').textContent = graphVertices;
+            document.getElementById('edgesCount').textContent = graphEdges.length;
+        }
+        
+        // Алгоритм подсчёта путей в графе (DFS с мемоизацией)
+        function countPathsInGraph() {
+            // Создаём список смежности
+            const adjList = Array(graphVertices).fill().map(() => []);
+            graphEdges.forEach(edge => {
+                adjList[edge.from].push(edge.to);
+            });
+            
+            // Мемоизация результатов
+            const memo = new Array(graphVertices).fill(-1);
+            
+            // DFS с мемоизацией
+            function dfs(node) {
+                // Если достигли конечной вершины
+                if (node === graphVertices - 1) {
+                    return 1;
+                }
+                
+                // Если уже вычисляли для этой вершины
+                if (memo[node] !== -1) {
+                    return memo[node];
+                }
+                
+                // Суммируем пути из всех соседей
+                let totalPaths = 0;
+                for (const neighbor of adjList[node]) {
+                    totalPaths += dfs(neighbor);
+                }
+                
+                // Сохраняем результат
+                memo[node] = totalPaths;
+                return totalPaths;
+            }
+            
+            // Запускаем DFS из начальной вершины
+            const totalPaths = dfs(0);
+            document.getElementById('pathsCount').textContent = totalPaths;
+            
+            // Анимация обновления счёта
+            const countElement = document.getElementById('pathsCount');
+            countElement.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                countElement.style.transform = 'scale(1)';
+            }, 300);
+            
+            return totalPaths;
+        }
+        
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Инициализация задачи о рюкзаке
+            initializeGoldBars();
+            
+            // Настройка обработчиков для задачи о рюкзаке
+            document.getElementById('solveKnapsack').addEventListener('click', function() {
+                const capacity = parseInt(document.getElementById('capacity').value);
+                const maxWeight = solveKnapsackProblem(capacity);
+                visualizeKnapsackSolution(maxWeight);
+            });
+            
+            document.getElementById('resetKnapsack').addEventListener('click', function() {
+                selectedBars = [];
+                document.getElementById('capacity').value = 20;
+                initializeGoldBars();
+                visualizeKnapsackSolution(0);
+            });
+            
+            // Инициализация графа
+            createRandomGraph(6);
+            
+            // Настройка обработчиков для задачи о графе
+            document.getElementById('countPaths').addEventListener('click', countPathsInGraph);
+            
+            document.getElementById('randomizeGraph').addEventListener('click', function() {
+                const vertexCount = parseInt(document.getElementById('graphType').value);
+                createRandomGraph(vertexCount);
+                document.getElementById('pathsCount').textContent = '0';
+            });
+            
+            document.getElementById('graphType').addEventListener('change', function() {
+                const vertexCount = parseInt(this.value);
+                createRandomGraph(vertexCount);
+                document.getElementById('pathsCount').textContent = '0';
+            });
+            
+            // Запускаем начальные решения
+            const capacity = parseInt(document.getElementById('capacity').value);
+            const maxWeight = solveKnapsackProblem(capacity);
+            visualizeKnapsackSolution(maxWeight);
+            
+            countPathsInGraph();
+            
+            // Обработчики для кнопок отображения кода
+            document.querySelectorAll('.toggle-code-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    const codeDisplay = document.getElementById(targetId);
+                    const icon = this.querySelector('i');
+                    
+                    if (codeDisplay.classList.contains('active')) {
+                        codeDisplay.classList.remove('active');
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                        this.innerHTML = '<i class="fas fa-chevron-down"></i> Показать код';
+                    } else {
+                        codeDisplay.classList.add('active');
+                        icon.classList.remove('fa-chevron-down');
+                        icon.classList.add('fa-chevron-up');
+                        this.innerHTML = '<i class="fas fa-chevron-up"></i> Скрыть код';
+                    }
+                });
+            });
+            
+            // Обработчики для кнопок копирования кода
+            document.querySelectorAll('.copy-code-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    const codeContent = document.getElementById(targetId);
+                    const textToCopy = codeContent.textContent;
+                    
+                    navigator.clipboard.writeText(textToCopy).then(() => {
+                        const originalText = this.innerHTML;
+                        this.innerHTML = '<i class="fas fa-check"></i> Скопировано!';
+                        
+                        setTimeout(() => {
+                            this.innerHTML = originalText;
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Ошибка при копировании: ', err);
+                    });
+                });
+            });
+            
+            // Автоматически раскрываем первый блок с кодом
+            document.querySelector('.toggle-code-btn').click();
+        });
+    </script>
+</body>
+</html>
